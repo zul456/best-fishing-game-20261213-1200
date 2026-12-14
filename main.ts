@@ -1,3 +1,7 @@
+// Lantern Pond — make.fun fishing game entrypoint. This program packages the Lantern Pond
+// game/ folder and its screenshots into the output directory and writes dossier.json for the
+// judge, using the vendored make.fun library (see buildDossier below).
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -38,11 +42,13 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+console.log(`Lantern Pond: building dossier.json in ${out} from game/ and screenshots/ ...`);
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log('Lantern Pond: dossier.json written.');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
